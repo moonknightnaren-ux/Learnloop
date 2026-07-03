@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnLoop - Online Course Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">LearnLoop</div>
+      <nav class="nav-links">
+        <a href="Learnloop.html#courses">Courses</a>
+        <a href="#features">Features</a>
+        <a href="#instructors">Instructors</a>
+        <a href="#contact">Contact</a>
+        <a href="dashboard.html">Enrollments</a>
+        <a id="profile-link" href="profile.html" style="display:none">Profile</a>
+        <button id="signout-btn" class="button" style="display:none">Sign out</button>
+      </nav>
+      <a class="button button-primary" href="Learnloop.html#courses">Browse</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-media">
+          <div id="scene-container"></div>
+        </div>
+        <div class="hero-copy">
+          <span class="eyebrow">Learn for free with LearnLoop</span>
+          <h1>Turn every lesson into a lifelong skill with guided, project-first learning.</h1>
+          <p>Free courses, certificate-ready programs, and industry-vetted pathways designed for busy learners who want real outcomes.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="Learnloop.html#courses">Browse free courses</a>
+            <a class="button button-secondary" href="#features">See how it works</a>
+          </div>
+          <p class="hero-note">Explore curated tracks, hands-on projects, and a library of career-focused content built to help you learn faster.</p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <strong>120+</strong>
+              <span>free courses</span>
+            </div>
+            <div class="stat-card">
+              <strong>4.9/5</strong>
+              <span>learner rating</span>
+            </div>
+            <div class="stat-card">
+              <strong>100%</strong>
+              <span>project-based learning</span>
+            </div>
+          </div>
+          <div class="hero-badges">
+            <span class="badge-item">Top-rated curriculum</span>
+            <span class="badge-item">Trusted by learners</span>
+            <span class="badge-item">Career-ready projects</span>
+          </div>
+          <div id="dashboard-banner" class="dashboard-banner">
+            <p>Welcome back! <a href="dashboard.html">View your saved enrollments</a> or continue exploring courses.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="planner" class="planner-section" style="display:none;">
+        <div class="section-header">
+          <div class="section-top">
+            <span class="eyebrow">Plan your study time</span>
+            <h2>Mark your timetable</h2>
+            <p class="section-copy">Choose a date and time, save a study goal, and keep your learning plan ready whenever you need it.</p>
+          </div>
+        </div>
+        <div class="planner-grid">
+          <form id="timetable-form" class="planner-card planner-form-card">
+            <label>
+              <span>Title</span>
+              <input id="timetable-title" type="text" placeholder="e.g. UI Design Practice" required />
+            </label>
+            <label>
+              <span>Date</span>
+              <input id="timetable-date" type="date" required />
+            </label>
+            <label>
+              <span>Time</span>
+              <input id="timetable-time" type="time" required />
+            </label>
+            <label>
+              <span>Notes</span>
+              <textarea id="timetable-notes" rows="3" placeholder="What do you want to focus on?"></textarea>
+            </label>
+            <button type="submit" class="button button-primary">Save to timetable</button>
+          </form>
+          <div class="planner-card planner-list-card">
+            <div class="planner-list-header">
+              <h3>Your upcoming plan</h3>
+              <button id="clear-timetable" class="button button-secondary" type="button">Clear all</button>
+            </div>
+            <div id="timetable-list" class="timetable-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="feature-grid">
+        <article class="feature-card">
+          <h3>Curated Learning Paths</h3>
+          <p>Follow structured course collections built for beginners and professionals.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Project-based Training</h3>
+          <p>Complete real portfolio projects that show employers what you can do.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Support & Mentorship</h3>
+          <p>Ask questions, join study groups, and get feedback from instructors.</p>
+        </article>
+      </section>
+
+      <section id="courses" class="courses-section">
+        <div class="section-header">
+          <div class="section-top">
+            <span class="eyebrow">Popular courses</span>
+            <h2>Explore top-rated programs</h2>
+            <p class="section-copy">Filter by category, preview curated programs, and enroll instantly in free, professional courses.</p>
+            <div class="course-controls">
+              <input id="course-search" type="search" placeholder="Search courses" aria-label="Search courses" />
+              <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+                <option value="design">Design</option>
+                <option value="development">Development</option>
+                <option value="business">Business</option>
+                <option value="marketing">Marketing</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="course-grid" class="course-grid"></div>
+      </section>
+
+      <section id="instructors" class="instructor-section">
+        <span class="eyebrow">Expert mentors</span>
+        <h2>Learn with instructors from top companies.</h2>
+        <p class="section-copy">Our mentor team brings real product experience, portfolio feedback, and practical project review to every course.</p>
+        <div class="instructor-grid">
+          <article class="instructor-card">
+            <div class="instructor-avatar">SA</div>
+            <div class="instructor-details">
+              <h3>Aarav Sharma</h3>
+              <p class="instructor-role">Senior UX lead at Mono Labs</p>
+              <p>UI/UX designer with 10+ years crafting intuitive workflows and digital products for global brands.</p>
+            </div>
+          </article>
+          <article class="instructor-card">
+            <div class="instructor-avatar">MI</div>
+            <div class="instructor-details">
+              <h3>Meera Iyer</h3>
+              <p class="instructor-role">Full-stack engineer at CloudSpring</p>
+              <p>Software engineer and mentor who helps learners build production-ready full-stack apps with confidence.</p>
+            </div>
+          </article>
+          <article class="instructor-card">
+            <div class="instructor-avatar">RK</div>
+            <div class="instructor-details">
+              <h3>Rohan Kapoor</h3>
+              <p class="instructor-role">Growth strategist at BrightWave</p>
+              <p>Growth and marketing expert teaching data-led campaigns, analytics, and brand storytelling for modern teams.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="testimonials-section">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Student success</span>
+            <h2>What learners love about LearnLoop</h2>
+          </div>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <p>“LearnLoop helped me launch my design career with real projects and mentoring. The course path was clear and the instructors were excellent.”</p>
+            <div class="testimonial-meta">
+              <strong>Sana Patel</strong>
+              <span>Product Designer</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <p>“I finished the full-stack program in just 12 weeks and built a live app I now show in interviews. The hands-on focus made all the difference.”</p>
+            <div class="testimonial-meta">
+              <strong>Rahul Mehta</strong>
+              <span>Junior Developer</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <p>“The mentorship was practical, supportive, and exactly what I needed. I felt prepared to move into a real project role after completing the course.”</p>
+            <div class="testimonial-meta">
+              <strong>Pooja Singh</strong>
+              <span>Growth Marketer</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <h2>Ready to level up?</h2>
+          <p>Join thousands of learners and launch a new career path with structured online training.</p>
+        </div>
+          <a class="button button-primary" href="#courses">Join now</a>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div>
+        <strong>LearnLoop</strong>
+        <p>Online learning designed for busy learners and future professionals.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <p><strong>Email:</strong> <a href="mailto:learnloop@gmail.com">learnloop@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+919689385903">+91 9689385903</a></p>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; 2026 All rights reserved to LearnLoop</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div id="page-glow" aria-hidden="true"></div>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot-widget" class="chatbot-widget">
+    <div class="chatbot-header">
+      <div class="chatbot-title">LearnLoop Assistant</div>
+      <button class="chatbot-close" aria-label="Close chatbot">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="message bot-message">
+        <p>👋 Hi there! I'm here to help. How can I assist you today?</p>
+        <div class="quick-options">
+          <button class="quick-btn" data-action="help">📚 Get Help</button>
+          <button class="quick-btn" data-action="feedback">💬 Feedback</button>
+        </div>
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Type your message..." aria-label="Message input" />
+      <button id="chatbot-send" aria-label="Send message">Send</button>
+    </div>
+  </div>
+
+  <!-- Chatbot Toggle Button -->
+  <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Open chatbot">
+    💬
+  </button>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="https://unpkg.com/three@0.153.0/build/three.min.js"></script>
+  <script src="scene.js"></script>
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

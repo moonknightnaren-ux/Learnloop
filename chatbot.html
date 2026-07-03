@@ -1,0 +1,25 @@
+<!-- Chatbot Widget -->
+<div id="chatbot-widget" class="chatbot-widget">
+  <div class="chatbot-header">
+    <div class="chatbot-title">LearnLoop Assistant</div>
+    <button class="chatbot-close" aria-label="Close chatbot">×</button>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages">
+    <div class="message bot-message">
+      <p>👋 Hi there! I'm here to help. How can I assist you today?</p>
+      <div class="quick-options">
+        <button class="quick-btn" data-action="help">📚 Get Help</button>
+        <button class="quick-btn" data-action="feedback">💬 Feedback</button>
+      </div>
+    </div>
+  </div>
+  <div class="chatbot-input-area">
+    <input type="text" id="chatbot-input" placeholder="Type your message..." aria-label="Message input" />
+    <button id="chatbot-send" aria-label="Send message">Send</button>
+  </div>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<button id="chatbot-toggle" class="chatbot-toggle" aria-label="Open chatbot">
+  💬
+</button>

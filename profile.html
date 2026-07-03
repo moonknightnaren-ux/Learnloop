@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile — LearnLoop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="profile-page">
+  <header class="site-header">
+    <div class="brand">LearnLoop</div>
+    <nav class="nav-links">
+      <a href="Learnloop.html">Home</a>
+      <a href="dashboard.html">Enrollments</a>
+      <a href="login.html">Account</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="auth-container">
+      <div class="auth-card">
+        <h2>Your profile</h2>
+        <div id="profile-info">
+          <p class="muted">Not signed in.</p>
+        </div>
+        <div class="profile-actions">
+          <button id="logout-btn" class="button">Sign out</button>
+          <a id="to-dashboard" class="button button-secondary" href="dashboard.html">View enrollments</a>
+          <a id="to-home" class="button button-primary" href="Learnloop.html">Back to courses</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot-widget" class="chatbot-widget">
+    <div class="chatbot-header">
+    <div class="chatbot-title">LearnLoop Assistant</div>
+      <button class="chatbot-close" aria-label="Close chatbot">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="message bot-message">
+        <p>👋 Hi there! I'm here to help. How can I assist you today?</p>
+        <div class="quick-options">
+          <button class="quick-btn" data-action="help">📚 Get Help</button>
+          <button class="quick-btn" data-action="feedback">💬 Feedback</button>
+        </div>
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Type your message..." aria-label="Message input" />
+      <button id="chatbot-send" aria-label="Send message">Send</button>
+    </div>
+  </div>
+
+  <!-- Chatbot Toggle Button -->
+  <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Open chatbot">
+    💬
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+  <script src="chatbot.js"></script>
+  <script>
+    function hasSupabase(){
+      return window.learnloopSupabase && typeof window.learnloopSupabase.fetchUserProfile === 'function';
+    }
+
+    async function getSupabaseUser(){
+      if(!hasSupabase()) return null;
+      const { data, error } = await window.learnloopSupabase.fetchUserProfile();
+      if(error || !data?.user) return null;
+      return {
+        id: data.user.id,
+        username: data.user.user_metadata?.username || '',
+        email: data.user.email,
+        phone: data.user.user_metadata?.phone || '',
+        role: data.user.user_metadata?.role || 'student'
+      };
+    }
+
+    async function loadCurrent(){
+      const container = document.getElementById('profile-info');
+      const token = localStorage.getItem('learnloop_token') || sessionStorage.getItem('learnloop_token');
+      if(token){
+        if(hasSupabase()){
+          const supUser = await getSupabaseUser();
+          if(supUser){
+            container.innerHTML = `\n        <div class="profile-line"><span>Username</span><strong>${supUser.username || '—'}</strong></div>\n        <div class="profile-line"><span>Email</span><strong>${supUser.email}</strong></div>\n        <div class="profile-line"><span>Phone</span><strong>${supUser.phone || '—'}</strong></div>\n        <div class="profile-line"><span>Role</span><strong>${supUser.role || 'student'}</strong></div>\n      `;
+            return;
+          }
+        }
+        try{
+          const res = await fetch('http://localhost:5000/api/profile', { headers: { 'Authorization': 'Bearer ' + token }});
+          const data = await res.json();
+          if(res.ok && data.user){
+            container.innerHTML = `\n        <div class="profile-line"><span>Username</span><strong>${data.user.username || '—'}</strong></div>\n        <div class="profile-line"><span>Email</span><strong>${data.user.email}</strong></div>\n        <div class="profile-line"><span>Phone</span><strong>${data.user.phone || '—'}</strong></div>\n        <div class="profile-line"><span>Role</span><strong>${data.user.role || 'student'}</strong></div>\n      `;
+            return;
+          }
+        }catch(e){
+          // fallthrough to local
+        }
+      }
+      const cur = JSON.parse(localStorage.getItem('learnloop_current') || sessionStorage.getItem('learnloop_current') || 'null');
+      if(!cur){
+        container.innerHTML = '<p class="muted">Not signed in. <a href="login.html">Sign in</a></p>';
+        return;
+      }
+      container.innerHTML = `
+        <div class="profile-line"><span>Username</span><strong>${cur.username || '—'}</strong></div>
+        <div class="profile-line"><span>Email</span><strong>${cur.email}</strong></div>
+        <div class="profile-line"><span>Phone</span><strong>${cur.phone || '—'}</strong></div>
+        <div class="profile-line"><span>Role</span><strong>${cur.role || 'student'}</strong></div>
+      `;
+    }
+    document.getElementById('logout-btn').addEventListener('click', ()=>{
+      if(window.learnloop && window.learnloop.logout){
+        window.learnloop.logout();
+      } else {
+        localStorage.removeItem('learnloop_current');
+        sessionStorage.removeItem('learnloop_current');
+        location.href = 'login.html';
+      }
+    });
+    loadCurrent();
+  </script>
+</body>
+</html>

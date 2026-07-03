@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Enrollments — LearnLoop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">LearnLoop</div>
+      <nav class="nav-links">
+        <a href="Learnloop.html">Home</a>
+        <a href="dashboard.html">Enrollments</a>
+        <a id="profile-link" href="profile.html" style="display:none">Profile</a>
+        <button id="signout-btn" class="button" style="display:none">Sign out</button>
+      </nav>
+      <a class="button button-primary" href="Learnloop.html#courses">Browse</a>
+    </header>
+
+    <main class="page">
+      <section class="auth-container">
+        <div class="auth-card">
+          <h2>Your Course Enrollments</h2>
+          <p class="muted" id="dashboard-status">Loading your enrollments...</p>
+          <div id="enrollments-table" class="enrollment-table"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+  <script>
+    console.log("learnloopSupabase =", window.learnloopSupabase);
+
+    function hasSupabase(){
+      return window.learnloopSupabase && typeof window.learnloopSupabase.fetchUserProfile === 'function';
+    }
+
+    async function getCurrentEnrollments() {
+      if (!hasSupabase()) return { data: null, error: 'Supabase not initialized' };
+      const userResult = await window.learnloopSupabase.fetchUserProfile();
+      if (userResult.error || !userResult.data?.user) {
+        return { data: null, error: userResult.error?.message || 'Unable to fetch user' };
+      }
+      const userId = userResult.data.user.id;
+      const { data, error } = await window.learnloopSupabase.client
+        .from('enrollments')
+        .select('id, course_id, course_title, status, enrolled_at, data')
+        .eq('user_id', userId)
+        .order('enrolled_at', { ascending: false });
+      return { data, error, user: userResult.data.user };
+    }
+
+    function formatDate(timestamp) {
+      if (!timestamp) return '—';
+      return new Date(timestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function renderEnrollments(user, enrollments) {
+      const table = document.getElementById('enrollments-table');
+      const status = document.getElementById('dashboard-status');
+      if (!enrollments?.length) {
+        status.textContent = `Hi ${user.user_metadata?.username || user.email}, you have no saved enrollments yet.`;
+        table.innerHTML = '';
+        return;
+      }
+
+      status.textContent = `Hi ${user.user_metadata?.username || user.email}, here are your latest enrollments:`;
+      table.innerHTML = `
+        <table class="course-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Status</th>
+              <th>Enrolled On</th>
+              <th>Invoice</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${enrollments.map(enrollment => `
+              <tr>
+                <td>${enrollment.course_title || enrollment.data?.course?.title || 'Course'}</td>
+                <td>${enrollment.status || 'active'}</td>
+                <td>${formatDate(enrollment.enrolled_at)}</td>
+                <td>${enrollment.data?.invoice_no || '—'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('active');
+      clearTimeout(toast.dismissTimeout);
+      toast.dismissTimeout = setTimeout(() => toast.classList.remove('active'), 2500);
+    }
+
+    async function loadDashboard() {
+      const profileLink = document.getElementById('profile-link');
+      const signoutBtn = document.getElementById('signout-btn');
+      const status = document.getElementById('dashboard-status');
+
+      if (!hasSupabase()) {
+        status.textContent = 'Supabase is not available. Please check your configuration.';
+        return;
+      }
+
+      const result = await getCurrentEnrollments();
+      if (result.error) {
+        status.textContent = 'Unable to load enrollments.';
+        showToast(result.error);
+        return;
+      }
+
+      profileLink.style.display = 'inline-block';
+      signoutBtn.style.display = 'inline-block';
+      signoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('learnloop_current');
+        sessionStorage.removeItem('learnloop_current');
+        localStorage.removeItem('learnloop_token');
+        sessionStorage.removeItem('learnloop_token');
+        showToast('Signed out');
+        setTimeout(() => location.href = 'login.html', 500);
+      });
+
+      renderEnrollments(result.user, result.data);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadDashboard);
+  </script>
+</body>
+</html>
